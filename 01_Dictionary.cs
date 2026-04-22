@@ -86,3 +86,46 @@ namespace DataStructures
 
             // TryGetValue — avoids KeyNotFoundException
             if (phoneCodes.TryGetValue(202, out string city))
+            {
+                Console.WriteLine($"  TryGetValue(202)   : {city}");
+            }
+            Console.WriteLine();
+
+            // ── 4. Iterating with foreach ───────────────────────────────
+            Console.WriteLine("── Iterating All Entries ──────────────────────");
+            foreach (KeyValuePair<int, string> kvp in phoneCodes)
+            {
+                Console.WriteLine($"  {kvp.Key,4}  ↔  {kvp.Value}");
+            }
+            Console.WriteLine();
+
+            // ── 5. Dictionary with Custom Object Values ────────────────
+            Console.WriteLine("── Employee Directory (int → Employee) ───────");
+            var employees = new Dictionary<int, Employee>
+            {
+                { 1001, new Employee(1001, "Alice Johnson",   "Engineering") },
+                { 1002, new Employee(1002, "Bob Smith",       "Marketing") },
+                { 1003, new Employee(1003, "Charlie Davis",   "Engineering") },
+                { 1004, new Employee(1004, "Diana Prince",    "Human Resources") }
+            };
+
+            foreach (var emp in employees.Values)
+            {
+                Console.WriteLine($"  {emp}");
+            }
+            Console.WriteLine();
+
+            // ── 6. Useful Properties ────────────────────────────────────
+            Console.WriteLine("── Dictionary Properties ─────────────────────");
+            Console.WriteLine($"  Total phone codes : {phoneCodes.Count}");
+            Console.WriteLine($"  Total employees   : {employees.Count}");
+            Console.WriteLine($"  Keys (phone codes): {string.Join(", ", phoneCodes.Keys)}");
+            Console.WriteLine($"  Values (cities)   : {string.Join(", ", phoneCodes.Values)}");
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: Add O(1) | Remove O(1) | Lookup O(1)");
+            Console.WriteLine("  (Average case; worst case O(n) due to hash collisions)");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
