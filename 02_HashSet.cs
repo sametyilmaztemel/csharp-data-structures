@@ -66,3 +66,37 @@ namespace DataStructures
 
             // ExceptWith — removes elements from setA that are in setB
             var difference = new HashSet<char>(setA);
+            difference.ExceptWith(setB);
+            Console.WriteLine($"  Difference (A−B) : {string.Join(", ", difference)}");
+
+            // SymmetricExceptWith — elements in A or B but not both (XOR)
+            var symmetricDiff = new HashSet<char>(setA);
+            symmetricDiff.SymmetricExceptWith(setB);
+            Console.WriteLine($"  SymDiff (A △ B)  : {string.Join(", ", symmetricDiff)}");
+            Console.WriteLine();
+
+            // ── 4. Membership & Overlap Checks ──────────────────────────
+            Console.WriteLine("── Membership / Comparison ───────────────────");
+            Console.WriteLine($"  setA.Contains('e')         : {setA.Contains('e')}");
+            Console.WriteLine($"  setA.Contains('z')         : {setA.Contains('z')}");
+            Console.WriteLine($"  setA.Overlaps(setB)        : {setA.Overlaps(setB)}");
+            Console.WriteLine($"  setA.IsSubsetOf(setB)      : {setA.IsSubsetOf(setB)}");
+            Console.WriteLine($"  intersect.IsSubsetOf(setA) : {intersect.IsSubsetOf(setA)}");
+            Console.WriteLine();
+
+            // ── 5. Removing Duplicates from a List ──────────────────────
+            Console.WriteLine("── Removing Duplicates ────────────────────────");
+            var numbers = new List<int> { 1, 3, 5, 3, 7, 1, 9, 5, 11, 3 };
+            Console.WriteLine($"  Original list: {string.Join(", ", numbers)}");
+
+            var uniqueNumbers = new HashSet<int>(numbers);
+            Console.WriteLine($"  Unique values: {string.Join(", ", uniqueNumbers)}");
+            Console.WriteLine($"  Duplicates removed: {numbers.Count - uniqueNumbers.Count}");
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: Add O(1) | Remove O(1) | Contains O(1)");
+            Console.WriteLine("  Set operations: O(n) where n = size of smaller set");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
