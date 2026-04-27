@@ -41,3 +41,46 @@ namespace DataStructures
                 route.AddAfter(parisNode, "Barcelona");
                 Console.WriteLine("  After AddAfter(Paris, Barcelona): " + string.Join(" → ", route));
             }
+
+            // Add a city before a specific node
+            LinkedListNode<string> romeNode = route.Find("Rome");
+            if (romeNode != null)
+            {
+                route.AddBefore(romeNode, "Zurich");
+                Console.WriteLine("  After AddBefore(Rome, Zurich): " + string.Join(" → ", route));
+            }
+            Console.WriteLine();
+
+            // ── 2. Navigating the Linked List ──────────────────────────
+            Console.WriteLine("── Navigating the Route ───────────────────────");
+            Console.WriteLine($"  First city : {route.First.Value}");
+            Console.WriteLine($"  Last city  : {route.Last.Value}");
+            Console.WriteLine($"  Total stops: {route.Count}");
+            Console.WriteLine();
+
+            // Forward traversal using nodes
+            Console.WriteLine("  Forward traversal:");
+            LinkedListNode<string> current = route.First;
+            int stop = 1;
+            while (current != null)
+            {
+                Console.WriteLine($"    Stop {stop}: {current.Value}");
+                current = current.Next;
+                stop++;
+            }
+            Console.WriteLine();
+
+            // Backward traversal using nodes
+            Console.WriteLine("  Reverse traversal:");
+            current = route.Last;
+            stop = route.Count;
+            while (current != null)
+            {
+                Console.WriteLine($"    Stop {stop}: {current.Value}");
+                current = current.Previous;
+                stop--;
+            }
+            Console.WriteLine();
+
+            // ── 3. Finding & Removing Nodes ────────────────────────────
+            Console.WriteLine("── Find & Remove Operations ──────────────────");
