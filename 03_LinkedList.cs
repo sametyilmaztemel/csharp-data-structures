@@ -84,3 +84,47 @@ namespace DataStructures
 
             // ── 3. Finding & Removing Nodes ────────────────────────────
             Console.WriteLine("── Find & Remove Operations ──────────────────");
+
+            // Find a specific node
+            LinkedListNode<string> found = route.Find("Barcelona");
+            Console.WriteLine($"  Find(\"Barcelona\") → {(found != null ? "Found" : "Not found")}");
+
+            // Find from the end (FindLast)
+            route.AddLast("Paris"); // duplicate — Paris appears twice
+            LinkedListNode<string> lastParis = route.FindLast("Paris");
+            Console.WriteLine($"  FindLast(\"Paris\") → value = {lastParis.Value}");
+            Console.WriteLine($"  Next after last Paris: {lastParis.Next?.Value ?? "(end of list)"}");
+
+            // Remove a specific value
+            route.Remove("Paris"); // removes first occurrence
+            Console.WriteLine($"  After Remove(\"Paris\"): " + string.Join(" → ", route));
+
+            // Remove first and last
+            route.RemoveFirst();
+            route.RemoveLast();
+            Console.WriteLine($"  After RemoveFirst + RemoveLast: " + string.Join(" → ", route));
+
+            // Remove a specific node
+            LinkedListNode<string> zurichNode = route.Find("Zurich");
+            if (zurichNode != null)
+            {
+                route.Remove(zurichNode);
+                Console.WriteLine($"  After removing Zurich node: " + string.Join(" → ", route));
+            }
+            Console.WriteLine();
+
+            // ── 4. Contains & Clear ─────────────────────────────────────
+            Console.WriteLine("── Contains & Clear ──────────────────────────");
+            Console.WriteLine($"  Contains(\"Rome\"): {route.Contains("Rome")}");
+            Console.WriteLine($"  Contains(\"Tokyo\"): {route.Contains("Tokyo")}");
+            Console.WriteLine($"  Count before clear: {route.Count}");
+            route.Clear();
+            Console.WriteLine($"  Count after clear:  {route.Count}");
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: AddFirst/Last O(1) | AddAfter/Before O(1)");
+            Console.WriteLine("  Find O(n) | Remove(node) O(1) | Remove(value) O(n)");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
