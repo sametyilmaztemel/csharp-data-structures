@@ -78,3 +78,42 @@ namespace DataStructures
             numbers.Enqueue(40);
 
             // Convert queue to array (preserves order)
+            int[] arr = numbers.ToArray();
+            Console.WriteLine($"  Queue: {string.Join(", ", numbers)}");
+            Console.WriteLine($"  Array: {string.Join(", ", arr)}");
+
+            // Enumerate without modifying the queue
+            Console.WriteLine("  Enumerating (queue unchanged):");
+            foreach (int n in numbers)
+            {
+                Console.WriteLine($"    {n}");
+            }
+            Console.WriteLine();
+
+            // ── 4. TryDequeue & TryPeek (.NET 6+) ──────────────────────
+            Console.WriteLine("── Safe Dequeue / Peek ───────────────────────");
+            Console.WriteLine($"  TryDequeue on non-empty queue:");
+            if (numbers.Count > 0)
+            {
+                int val = numbers.Dequeue();
+                Console.WriteLine($"    Dequeued: {val}");
+            }
+
+            // Safely checking before Dequeue avoids InvalidOperationException
+            var emptyQueue = new Queue<string>();
+            if (emptyQueue.Count > 0)
+            {
+                emptyQueue.Dequeue(); // won't execute
+            }
+            else
+            {
+                Console.WriteLine("    (Queue is empty — skipping Dequeue)");
+            }
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: Enqueue O(1) | Dequeue O(1) | Peek O(1)");
+            Console.WriteLine("  ToArray O(n) | Contains O(n)");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
