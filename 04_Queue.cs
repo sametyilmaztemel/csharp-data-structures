@@ -38,3 +38,43 @@ namespace DataStructures
             Console.WriteLine($"  Peek()  → {tasks.Peek()}  (queue unchanged)");
             Console.WriteLine($"  Count   → {tasks.Count}");
             Console.WriteLine();
+
+            // Dequeue — remove and return the front element (FIFO)
+            while (tasks.Count > 0)
+            {
+                string task = tasks.Dequeue();
+                Console.WriteLine($"  Dequeued: \"{task}\" | Remaining: {tasks.Count}");
+            }
+            Console.WriteLine();
+
+            // ── 2. Interactive Vowel Processing Example ─────────────────
+            Console.WriteLine("── Vowel Enqueue / Dequeue ────────────────────");
+            var vowels = new Queue<char>();
+
+            // Enqueue each English vowel
+            char[] vowelArray = { 'a', 'e', 'i', 'o', 'u' };
+            foreach (char v in vowelArray)
+            {
+                vowels.Enqueue(v);
+                Console.WriteLine($"  Enqueued: '{v}' | Queue: [{string.Join(", ", vowels)}]");
+            }
+            Console.WriteLine();
+
+            // Dequeue one by one (FIFO order preserved)
+            Console.WriteLine("  Dequeuing all vowels:");
+            while (vowels.Count > 0)
+            {
+                char v = vowels.Dequeue();
+                Console.WriteLine($"    Dequeued: '{v}' | Remaining: [{string.Join(", ", vowels)}]");
+            }
+            Console.WriteLine();
+
+            // ── 3. ToArray & CopyTo ─────────────────────────────────────
+            Console.WriteLine("── ToArray / Enumeration ─────────────────────");
+            var numbers = new Queue<int>();
+            numbers.Enqueue(10);
+            numbers.Enqueue(20);
+            numbers.Enqueue(30);
+            numbers.Enqueue(40);
+
+            // Convert queue to array (preserves order)
