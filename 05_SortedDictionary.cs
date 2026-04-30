@@ -31,3 +31,36 @@ namespace DataStructures
             bookIndex.Add('D', new List<string> { "Delegates", "Dictionaries" });
             bookIndex.Add('B', new List<string> { "Binary Search", "Boxing" });
             bookIndex.Add('E', new List<string> { "Exceptions", "Events", "Enumerations" });
+
+            // Iterate — keys are automatically in ascending order
+            Console.WriteLine("  Index entries (auto-sorted by key):\n");
+            foreach (KeyValuePair<char, List<string>> entry in bookIndex)
+            {
+                Console.WriteLine($"  [{entry.Key}]");
+                foreach (string topic in entry.Value)
+                {
+                    Console.WriteLine($"      • {topic}");
+                }
+            }
+            Console.WriteLine();
+
+            // ── 2. Adding & Accessing Entries ──────────────────────────
+            Console.WriteLine("── Add / Access Operations ───────────────────");
+
+            // Adding a new entry
+            bookIndex.Add('F', new List<string> { "Files", "Functions" });
+            Console.WriteLine("  Added 'F' entry");
+
+            // Accessing a value by key
+            if (bookIndex.TryGetValue('C', out List<string> cTopics))
+            {
+                Console.WriteLine($"  Topics under 'C': {string.Join(", ", cTopics)}");
+            }
+
+            // Adding a topic to an existing entry
+            if (bookIndex.ContainsKey('A'))
+            {
+                bookIndex['A'].Add("Abstract Classes");
+                Console.WriteLine($"  'A' topics updated: {string.Join(", ", bookIndex['A'])}");
+            }
+            Console.WriteLine();
