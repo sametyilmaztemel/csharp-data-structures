@@ -64,3 +64,37 @@ namespace DataStructures
                 Console.WriteLine($"  'A' topics updated: {string.Join(", ", bookIndex['A'])}");
             }
             Console.WriteLine();
+
+            // ── 3. Key & Value Properties ──────────────────────────────
+            Console.WriteLine("── Properties ─────────────────────────────────");
+            Console.WriteLine($"  Total index letters: {bookIndex.Count}");
+            Console.WriteLine($"  Keys (sorted)      : {string.Join(", ", bookIndex.Keys)}");
+
+            // Min/Max key access
+            Console.WriteLine($"  First key           : {bookIndex.Keys.First()}");
+            Console.WriteLine($"  Last key            : {bookIndex.Keys.Last()}");
+            Console.WriteLine();
+
+            // ── 4. Remove & Contains ────────────────────────────────────
+            Console.WriteLine("── Remove / Contains ──────────────────────────");
+            Console.WriteLine($"  ContainsKey('B')  : {bookIndex.ContainsKey('B')}");
+            Console.WriteLine($"  Remove('B')       : {bookIndex.Remove('B')}");
+            Console.WriteLine($"  ContainsKey('B')  : {bookIndex.ContainsKey('B')}");
+            Console.WriteLine($"  Updated keys       : {string.Join(", ", bookIndex.Keys)}");
+            Console.WriteLine();
+
+            // ── 5. Full Sorted Iteration ────────────────────────────────
+            Console.WriteLine("── Final Index (A–F, no B) ───────────────────");
+            foreach (var entry in bookIndex)
+            {
+                Console.WriteLine($"  [{entry.Key}] {string.Join(", ", entry.Value)}");
+            }
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: Add O(log n) | Remove O(log n) | Lookup O(log n)");
+            Console.WriteLine("  Iteration O(n) — keys always in sorted order");
+            Console.WriteLine("  Backed by a red-black tree (balanced BST)");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
