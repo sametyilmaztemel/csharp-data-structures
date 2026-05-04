@@ -33,3 +33,38 @@ namespace DataStructures
 
             scores.Remove(78);
             Console.WriteLine($"  After Remove(78):       {string.Join(", ", scores)}");
+            Console.WriteLine($"  Min: {scores.Min}  |  Max: {scores.Max}");
+            Console.WriteLine();
+
+            // ── 2. Mathematical Set Operations ──────────────────────────
+            Console.WriteLine("── Set Operations ─────────────────────────────");
+            var setA = new SortedSet<int> { 1, 2, 3, 4, 5 };
+            var setB = new SortedSet<int> { 3, 4, 5, 6, 7 };
+
+            Console.WriteLine($"  Set A: {string.Join(", ", setA)}");
+            Console.WriteLine($"  Set B: {string.Join(", ", setB)}");
+
+            // Union — all elements from both sets
+            var union = new SortedSet<int>(setA);
+            union.UnionWith(setB);
+            Console.WriteLine($"  Union (A ∪ B)    : {string.Join(", ", union)}");
+
+            // Intersection — elements common to both sets
+            var intersect = new SortedSet<int>(setA);
+            intersect.IntersectWith(setB);
+            Console.WriteLine($"  Intersect (A ∩ B): {string.Join(", ", intersect)}");
+
+            // Symmetric Except — elements in A or B but not both
+            var symExcept = new SortedSet<int>(setA);
+            symExcept.SymmetricExceptWith(setB);
+            Console.WriteLine($"  SymExcept (A △ B): {string.Join(", ", symExcept)}");
+
+            // Difference — elements in A that are not in B
+            var diff = new SortedSet<int>(setA);
+            diff.ExceptWith(setB);
+            Console.WriteLine($"  Difference (A−B) : {string.Join(", ", diff)}");
+            Console.WriteLine();
+
+            // ── 3. Unique Elements from Random Data ─────────────────────
+            Console.WriteLine("── Extracting Unique Sorted Elements ──────────");
+            var random = new Random();
