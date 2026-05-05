@@ -68,3 +68,37 @@ namespace DataStructures
             // ── 3. Unique Elements from Random Data ─────────────────────
             Console.WriteLine("── Extracting Unique Sorted Elements ──────────");
             var random = new Random();
+            var numbers = new List<int>();
+            for (int i = 0; i < 15; i++)
+            {
+                numbers.Add(random.Next(1, 20));
+            }
+            Console.WriteLine($"  Random list ({numbers.Count} items): {string.Join(", ", numbers)}");
+
+            var uniqueSorted = new SortedSet<int>(numbers);
+            Console.WriteLine($"  Unique sorted ({uniqueSorted.Count} items): {string.Join(", ", uniqueSorted)}");
+            Console.WriteLine($"  Duplicates removed: {numbers.Count - uniqueSorted.Count}");
+            Console.WriteLine();
+
+            // ── 4. Range Queries ────────────────────────────────────────
+            Console.WriteLine("── Range Queries ──────────────────────────────");
+            var data = new SortedSet<int> { 5, 10, 15, 20, 25, 30, 35, 40, 45, 50 };
+            Console.WriteLine($"  Full set: {string.Join(", ", data)}");
+
+            // GetViewBetween — returns a subset within a range
+            var range = data.GetViewBetween(15, 40);
+            Console.WriteLine($"  Range [15..40]: {string.Join(", ", range)}");
+
+            // Subset checks
+            var small = new SortedSet<int> { 10, 20, 30 };
+            Console.WriteLine($"  {{10,20,30}} IsSubsetOf data: {small.IsSubsetOf(data)}");
+            Console.WriteLine($"  {{10,20,30}} Overlaps {{1,2,3}}: {small.Overlaps(new SortedSet<int> { 1, 2, 3 })}");
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: Add O(log n) | Remove O(log n) | Contains O(log n)");
+            Console.WriteLine("  Iteration O(n) — always in sorted order");
+            Console.WriteLine("  Set operations: O(n + m)");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
