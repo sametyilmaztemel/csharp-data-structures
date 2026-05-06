@@ -43,3 +43,49 @@ namespace DataStructures
             Console.WriteLine("  Popping all elements:");
             while (stack.Count > 0)
             {
+                string item = stack.Pop();
+                Console.WriteLine($"    Popped: \"{item}\" | Remaining: {stack.Count}");
+            }
+            Console.WriteLine();
+
+            // ── 2. Number Digit Decomposition ──────────────────────────
+            Console.WriteLine("── Digit Decomposition using Stack ───────────");
+            int number = 12345;
+            Console.WriteLine($"  Original number: {number}");
+
+            var digitStack = new Stack<int>();
+            int temp = number;
+
+            // Push each digit onto the stack
+            while (temp > 0)
+            {
+                digitStack.Push(temp % 10);   // Extract last digit
+                temp /= 10;                    // Remove last digit
+            }
+
+            Console.WriteLine($"  Digits (stack order): {string.Join(", ", digitStack)}");
+
+            // Pop digits — reveals them in reverse order
+            Console.WriteLine("  Popping digits (reversed):");
+            while (digitStack.Count > 0)
+            {
+                Console.WriteLine($"    Digit: {digitStack.Pop()}");
+            }
+            Console.WriteLine();
+
+            // Reverse the number using stack
+            temp = number;
+            var reverseStack = new Stack<int>();
+            while (temp > 0)
+            {
+                reverseStack.Push(temp % 10);
+                temp /= 10;
+            }
+            // Build reversed number
+            int reversed = 0;
+            int multiplier = 1;
+            while (reverseStack.Count > 0)
+            {
+                reversed += reverseStack.Pop() * multiplier;
+                multiplier *= 10;
+            }
