@@ -89,3 +89,48 @@ namespace DataStructures
                 reversed += reverseStack.Pop() * multiplier;
                 multiplier *= 10;
             }
+            Console.WriteLine($"  Reversed number: {reversed}");
+            Console.WriteLine();
+
+            // ── 3. ASCII Character Stack ────────────────────────────────
+            Console.WriteLine("── ASCII Character Stack ─────────────────────");
+            var charStack = new Stack<char>();
+
+            // Push ASCII characters A–E
+            for (char c = 'A'; c <= 'E'; c++)
+            {
+                charStack.Push(c);
+                Console.WriteLine($"  Pushed: '{c}' (ASCII {(int)c})");
+            }
+
+            Console.WriteLine($"  Stack: [{string.Join(", ", charStack)}]");
+
+            // Pop and show characters in reverse
+            Console.WriteLine("  Popping (LIFO — reverse of push order):");
+            while (charStack.Count > 0)
+            {
+                char ch = charStack.Pop();
+                Console.WriteLine($"    '{ch}' — ASCII {(int)ch}");
+            }
+            Console.WriteLine();
+
+            // ── 4. ToArray & Contains ──────────────────────────────────
+            Console.WriteLine("── ToArray / Contains ────────────────────────");
+            var nums = new Stack<int>();
+            nums.Push(10);
+            nums.Push(20);
+            nums.Push(30);
+
+            int[] arr = nums.ToArray();
+            Console.WriteLine($"  Stack: {string.Join(", ", nums)}");
+            Console.WriteLine($"  Array: {string.Join(", ", arr)}");
+            Console.WriteLine($"  Contains(20): {nums.Contains(20)}");
+            Console.WriteLine($"  Contains(99): {nums.Contains(99)}");
+
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  Complexity: Push O(1) | Pop O(1) | Peek O(1)");
+            Console.WriteLine("  Contains O(n) | ToArray O(n)");
+            Console.WriteLine("═══════════════════════════════════════════════");
+        }
+    }
+}
